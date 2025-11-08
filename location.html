@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Royal Enfield India | Roadster, Cruiser &amp; Adventure Bikes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	  <style>
+	  body{
+	   background-color:#181818;
+	   margin-top:60px;
+	  }
+	  * {
+		margin:0;
+		padding:0;
+		font-family:Arial;
+		border:boder-box;
+    }
+		nav {
+	  position: fixed;           /* Makes the navbar stick to the top */
+	  top: 0;                    /* Aligns it to the top of the page */
+	  width: 100%;               /* Full width */
+	  height: 60px;
+	  background-color: #181818;
+	  color: white;
+	  display: flex;
+	  align-items: center;
+	  justify-content: space-evenly;
+	  z-index: 1000;             /* Keeps it above other content */
+	}
+	  #m{
+	    background:#181818;
+		color:white;
+		text-decoration:none;
+		align-items: center;
+		justify-content: space-evenly;
+	  }
+	   #m:hover {
+      color: #d00000;
+    }
+	  #div-1{
+	    justify-content: space-evenly; 
+	  }
+	  #sign{
+	  padding:10px;
+	  background:#181818;
+		color:white;
+		text-decoration:none;
+	  }
+    #loc{
+	   background:#181818;
+		color:white;
+		text-decoration:none;
+		}
+	.hero {
+	  position: relative;
+	  background-image: url('locate-us.avif'); /* Replace with your image path */
+	  background-size: cover;
+	  background-position: center;
+	  height: 330px;
+	  color: white;
+	  display: flex;
+	  align-items: center;
+	  justify-content: flex-start;
+	  padding: 100px;
+	}
+
+	/* Optional dark overlay to improve text visibility */
+	.hero::before {
+	  content: "";
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  width: 100%;
+	  height: 100%;
+	  background: rgba(0, 0, 0, 0.4);
+	  z-index: 1;
+	}
+
+	/* Text box on image */
+	.text-box {
+	  position: relative;
+	  z-index: 2;
+	  max-width: 600px;
+	}
+
+	.text-box h1 {
+	  font-size: 46px;
+	  font-weight: bold;
+	  margin-bottom: 10px;
+	  
+	}
+
+	.text-box p {
+	  font-size: 18px;
+	  line-height: 1.6;
+	  margin-bottom: 100px;
+	}
+	.form-box{
+	padding-left:250px;
+	padding-bottom:100px;
+	}
+	input{
+	display: block;
+    width: 100%;
+    background-color: #000;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 15px;
+    font-size: 16px;
+    margin: 10px 0 20px 0;
+    border-radius: 4px;
+	}
+	.form-box p{
+	 margin:10px 10px 10px 0px;
+	}
+	/* Buttons below search bar */
+	.buttons {
+	  display: flex;
+	  gap: 10px;
+	}
+
+	.buttons button {
+	  background-color: #2b2b2b;
+	  color: white;
+	  border: none;
+	  padding: 12px 18px;
+	  font-size: 15px;
+	  cursor: pointer;
+	  border-radius: 4px;
+	  transition: 0.3s;
+	}
+
+	.buttons button:hover {
+	  background-color: #444;
+	}
+	   </style>
+   </head>
+   <body>
+     <header>
+	 <nav>
+	 <a href="index.html" id="logo"><img src="Royal-Enfield-Logo.jpg" height="80px" width="150px"></a>
+     <a href="motorcycle.html" id="m">Motorcycles<i class="fa-solid fa-angle-down"></i></a>
+     <a href="shop.html" id="m">Shop<i class="fa-solid fa-angle-down"></i></a>
+	 <a href="service.html" id="m">Service<i class="fa-solid fa-angle-down"></i></a>
+     <a href="rides.html" id="m">Rides<i class="fa-solid fa-angle-down"></i></a>
+     <a href="motoculture.html" id="m">MotoCulture<i class="fa-solid fa-angle-down"></i></a>
+     <a href="explore.html" id="m">Explore<i class="fa-solid fa-angle-down"></i></a>
+     <a href="" id="m"></a>
+	 <div id="div-1">
+	 <a id="loc" href="location.html"><i class="fa-solid fa-location-dot"></i></a>
+     <a id="sign" href="sign-up.html"><i class="fa-solid fa-user-plus"></i></a>
+     <a id="in">IN<i class="fa-solid fa-angle-down"></i></a>
+	 </div>	 
+	 </nav>
+	 </header>
+	  <section class="hero">
+    <div class="overlay"></div>
+    <div class="text-box">
+      <h1>Locate Us</h1>
+      <p>Ride without a hitch. Find authorised Royal <br>
+	  Enfield stores, service centres, and Genuine <br>
+	  Motorcycle Accessories distributors near you.</p>
+    </div>
+	<div class="form-box">
+		<form>
+			<p>Enter your loctaion</p>
+			<input type="text" placeholder="Enter Location" size="50">
+		</form>
+	<p>Search for:</p>	
+	<div class="buttons">
+          <button>Store</button>
+          <button>Service centre</button>
+          <button>Genuine parts distributor</button>
+        </div>
+	</div>
+    </section>
+</body>
+</html>

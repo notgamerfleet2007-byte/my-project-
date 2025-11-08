@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Enfield India | Roadster, Cruiser & Adventure Bikes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      background-color: #181818;
+      margin-top: 60px;
+    }
+    * {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      box-sizing: border-box;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 60px;
+      background-color: #181818;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      z-index: 1000;
+    }
+    #m {
+      background: #181818;
+      color: white;
+      text-decoration: none;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 15px;
+    }
+	 #m:hover {
+      color: #d00000;
+    }
+    #div-1 {
+      justify-content: space-evenly;
+    }
+    #sign{
+	  padding:10px;
+	  background:#181818;
+	  color:white;
+      text-decoration:none;
+	  }
+	#loc{
+	   background:#181818;
+		color:white;
+		text-decoration:none;
+		}
+
+    /* Main grid layout */
+    .page-content {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: #222;
+      padding: 1.5rem;
+      border-right: 1px solid #222;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto; /* enables scrolling */
+      height: calc(100vh - 60px);
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background-color: #444;
+      border-radius: 4px;
+    }
+
+    .sidebar-title {
+      color: white;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    /* Sidebar cards */
+    .bike-card {
+      border: 1px solid #444;
+      background: #111;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin-bottom: 1rem;
+      padding: 10px;
+    }
+
+    .bike-card img {
+      width: 100%;
+      height: auto;
+      background-color: #222;
+    }
+
+    .bike-card p {
+      color: white;
+      margin: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .bike-card:hover {
+      border-color: #888;
+    }
+
+    input[type="radio"]:checked + label {
+      border: 2px solid #fff;
+    }
+
+    /* Sidebar bottom links */
+    .sidebar-links {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid #333;
+    }
+
+    .sidebar-links a {
+      display: block;
+      color: #d40000;
+      font-weight: bold;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    /* Main Display (Fixed Layout) */
+    .main-display {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background-color:black;
+      height: calc(100vh - 60px);
+      width: 100%;
+    }
+
+    .background-text {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 9vw;
+      font-weight: 900;
+      color: #222;
+      text-transform: uppercase;
+      z-index: 1;
+      user-select: none;
+    }
+
+    .bike-showcase {
+      display: none;
+      text-align: center;
+      z-index: 2;
+    }
+
+    /* Show selected bike */
+    #scram:checked ~ .page-content .main-display #show-scram,
+    #bear:checked ~ .page-content .main-display #show-bear,
+    #himalayan:checked ~ .page-content .main-display #show-himalayan, 
+	#Meteor:checked ~ .page-content .main-display #show-Meteor, 
+	#Classic:checked ~ .page-content .main-display #show-Classic, 
+	#Classic650:checked ~ .page-content .main-display #show-Classic650, 
+	#Goan-Classic350:checked ~ .page-content .main-display #show-Goan-Classic350,
+    #bullet-350:checked ~ .page-content .main-display #show-bullet-350,
+    #continental-gt-650:checked ~ .page-content .main-display #show-continental-gt-650,
+	#Hunter-350:checked ~ .page-content .main-display #show-Hunter-350, 
+	#Guerrilla-450:checked ~ .page-content .main-display #show-Guerrilla-450,
+    #Shotgun-650:checked ~ .page-content .main-display #show-Shotgun-650,
+    #Interceptor-650:checked ~ .page-content .main-display #show-Interceptor-650	{
+      display: block;
+    }
+	/* Background text changes */
+#scram:checked ~ .page-content .main-display .background-text::before {
+  content: "ADVENTURE";
+}
+#bear:checked ~ .page-content .main-display .background-text::before {
+  content: "ADVENTURE";
+}
+#himalayan:checked ~ .page-content .main-display .background-text::before {
+  content: "ADVENTURE";
+}
+#Meteor:checked ~ .page-content .main-display .background-text::before {
+  content: "Cruiser";
+}
+#Classic:checked ~ .page-content .main-display .background-text::before {
+  content: "Cruiser";
+}
+#Classic650:checked ~ .page-content .main-display .background-text::before {
+  content: "Heritage";
+}
+#Goan-Classic350:checked ~ .page-content .main-display .background-text::before {
+  content: "Heritage";
+}
+#bullet-350:checked ~ .page-content .main-display .background-text::before {
+  content: "Heritage";
+}
+#continental-gt-650:checked ~ .page-content .main-display .background-text::before {
+  content: "PureSports";
+}
+#Hunter-350:checked ~ .page-content .main-display .background-text::before {
+  content: "Roadster";
+}
+#Guerrilla-450:checked ~ .page-content .main-display .background-text::before {
+  content: "Roadster";
+}
+#Shotgun-650:checked ~ .page-content .main-display .background-text::before {
+  content: "Roadster";
+}
+#Interceptor-650:checked ~ .page-content .main-display .background-text::before {
+  content: "Roadster";
+}
+
+    .bike-showcase img {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .bike-showcase h1 {
+      color: white;
+      font-size: 2.5rem;
+      margin: 1rem 0 0 0;
+      text-transform: uppercase;
+    }
+
+    .explore-link {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #aaa;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      z-index: 2;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: 2px solid #fff;
+      background: transparent;
+      color: #fff;
+      text-transform: uppercase;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: #fff;
+      color: #000;
+    }
+
+    .btn-primary {
+      background-color: #d40000;
+      border-color: #d40000;
+    }
+
+    .btn-primary:hover {
+      background-color: #e60000;
+      border-color: #e60000;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" id="logo"><img src="Royal-Enfield-Logo.jpg" height="80px" width="150px"></a>
+      <a href="motorcycle.html" id="m" style="background: linear-gradient(180deg, transparent 20%, rgb(200, 0, 0) 80%);">Motorcycles<i class="fa-solid fa-angle-up"></i></a>
+      <a href="shop.html" id="m">Shop<i class="fa-solid fa-angle-down"></i></a>
+      <a href="service.html" id="m">Service<i class="fa-solid fa-angle-down"></i></a>
+      <a href="rides.html" id="m">Rides<i class="fa-solid fa-angle-down"></i></a>
+      <a href="motoculture.html" id="m">MotoCulture<i class="fa-solid fa-angle-down"></i></a>
+      <a href="explore.html" id="m">Explore<i class="fa-solid fa-angle-down"></i></a>
+      <div id="div-1">
+        <a id="loc" href="location.html"><i class="fa-solid fa-location-dot"></i></a>
+        <a id="sign" href="sign-up.html"><i class="fa-solid fa-user-plus"></i></a>
+        <a id="in">IN<i class="fa-solid fa-angle-down"></i></a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Radio Inputs -->
+  <input type="radio" name="bike" id="scram" checked>
+  <input type="radio" name="bike" id="bear">
+  <input type="radio" name="bike" id="himalayan">
+  <input type="radio" name="bike" id="Meteor">
+  <input type="radio" name="bike" id="Classic">
+  <input type="radio" name="bike" id="Classic650"> 
+  <input type="radio" name="bike" id="Goan-Classic350">
+  <input type="radio" name="bike" id="bullet-350">
+  <input type="radio" name="bike" id="continental-gt-650">
+  <input type="radio" name="bike" id="Hunter-350"> 
+  <input type="radio" name="bike" id="Guerrilla-450">
+  <input type="radio" name="bike" id="Shotgun-650">
+  <input type="radio" name="bike" id="Interceptor-650">
+
+  <main class="page-content">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="sidebar-title">MotorCycles</h2>
+
+      <label for="scram" class="bike-card">
+        <img src="scram-440.png" alt="Scram 440">
+        <p>Scram 440</p>
+      </label>
+
+      <label for="bear" class="bike-card">
+        <img src="bear-650.avif" alt="Bear 650">
+        <p>Bear 650</p>
+      </label>
+
+      <label for="himalayan" class="bike-card">
+        <img src="himalayan-450.avif" alt="Himalayan 450">
+        <p>Himalayan 450</p>
+      </label>
+
+      <!-- Add more bikes here -->
+	    <label for="Meteor" class="bike-card">
+		<img src="meteor-350-black-header.png" alt="meteor-350">
+		<p>Meteor 350</p>
+	  </label>
+      <label for="Classic" class="bike-card">
+		  <img src="classic-350.avif" alt="">
+		  <p>Classic 350</p>
+	  </label>
+	  <label for="Classic650" class="bike-card">
+		  <img src="classic-650.webp" alt="">
+		  <p>Classic 650</p>
+	  </label>
+	  <label for="Goan-Classic350" class="bike-card">
+		  <img src="goan-classic-350.avif" alt="">
+		  <p>Gaon Classic 650</p>
+	  </label>
+	  <label for="bullet-350" class="bike-card">
+		  <img src="bullet-350.webp" alt="">
+		  <p>Bullet-350</p>
+	  </label>
+	  <label for="continental-gt-650" class="bike-card">
+		  <img src="continental-gt-650.avif" alt="">
+		  <p>Continental-gt-650</p>
+	  </label>
+      <label for="Hunter-350" class="bike-card">
+		  <img src="hunter-350.avif" alt="">
+		  <p>Hunter-350</p>
+	  </label>
+	  <label for="Guerrilla-450" class="bike-card">
+		  <img src="guerrilla-450.avif" alt="">
+		  <p>Guerrilla-450</p>
+	  </label>
+	  <label for="Shotgun-650" class="bike-card">
+		  <img src="shotgun-650.avif" alt="">
+		  <p>Shotgun-650</p>
+	  </label>
+	  <label for="Interceptor-650" class="bike-card">
+		  <img src="interceptor.avif" alt="">
+		  <p>Interceptor-650</p>
+	  </label>
+      <div class="sidebar-links">
+        <a href="#">FIND A DEALER ></a>
+        <a href="#">FINANCE ></a>
+      </div>
+    </aside>
+
+    <!-- Main Display -->
+    <section class="main-display">
+      <div class="background-text"></div>
+
+      <div id="show-scram" class="bike-showcase">
+        <img src="scram-440.png" alt="Scram 440">
+        <h1>Scram 440</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>
+
+      <div id="show-bear" class="bike-showcase">
+        <img src="bear-650.avif" alt="Bear 650">
+        <h1>Bear 650</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>
+
+      <div id="show-himalayan" class="bike-showcase">
+        <img src="himalayan-450.avif" alt="Himalayan 450">
+        <h1>Himalayan 450</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>
+	  
+	  <div id="show-Meteor" class="bike-showcase">
+        <img src="meteor-350-black-header.png" alt="Meteor 350">
+        <h1>Meteor 350</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>	
+	  <div id="show-Classic" class="bike-showcase">
+        <img src="classic-350.avif" alt="Classic 350">
+        <h1>Classic 350</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>
+	  <div id="show-Classic650" class="bike-showcase">
+        <img src="classic-650.webp" alt="Classic 650">
+        <h1>Classic 650</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>
+	  <div id="show-Goan-Classic350" class="bike-showcase">
+        <img src="goan-classic-350.avif" alt="Classic 650">
+        <h1>Goan Classic 650</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div> 
+	  <div id="show-bullet-350" class="bike-showcase">
+        <img src="bullet-350.webp" alt="bullet-350">
+        <h1>Bullet 350</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>	  
+	  <div id="show-continental-gt-650" class="bike-showcase">
+        <img src="continental-gt-650.avif" alt="continental-gt-650">
+        <h1>Continental-gt-650</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>
+	  <div id="show-Hunter-350" class="bike-showcase">
+        <img src="hunter-350.avif" alt="Hunter-350">
+        <h1>Hunter-350</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>
+	  <div id="show-Guerrilla-450" class="bike-showcase">
+        <img src="guerrilla-450.avif" alt="Guerrilla-450">
+        <h1>Guerrilla-450</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div> 
+	  <div id="show-Shotgun-650" class="bike-showcase">
+        <img src="shotgun-650.avif" alt="Shotgun-650">
+        <h1>Shotgun-650</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>	  
+	  <div id="show-Interceptor-650" class="bike-showcase">
+        <img src="interceptor.avif" alt="Interceptor-650">
+        <h1>Interceptor-650</h1>
+        <a href="#" class="explore-link">EXPLORE</a>
+      </div>
+
+	  
+
+      <div class="cta-buttons">
+        <button class="btn btn-secondary">CONFIGURE NOW</button>
+        <button class="btn btn-primary">BOOK A TEST RIDE</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

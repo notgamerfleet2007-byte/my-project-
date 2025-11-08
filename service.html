@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Royal Enfield India | Roadster, Cruiser &amp; Adventure Bikes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	  <style>
+	  body{
+	   background-color:#181818;
+	   margin-top:60px;
+	  }
+	  * {
+		margin:0;
+		font-family:Arial;
+		border:boder-box;
+    }
+		nav {
+	  position: fixed;           /* Makes the navbar stick to the top */
+	  top: 0;                    /* Aligns it to the top of the page */
+	  width: 100%;               /* Full width */
+	  height: 60px;
+	  background-color: #181818;
+	  color: white;
+	  display: flex;
+	  align-items: center;
+	  justify-content: space-evenly;
+	  z-index: 1000;             /* Keeps it above other content */
+	}
+	      #m {
+      background: #181818;
+      color: white;
+      text-decoration: none;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 15px;
+    }
+	 #m:hover {
+      color: #d00000;
+    }
+	  #div-1{
+	    justify-content: space-evenly; 
+	  }
+	#sign{
+	  padding:10px;
+	  background:#181818;
+	  color:white;
+      text-decoration:none;
+	  }
+	  #loc{
+	   background:#181818;
+		color:white;
+		text-decoration:none;
+		}
+	  .bike-gallery {
+	  background-color:black;
+	   display: grid;
+	  grid-template-columns: 1.2fr 1fr 1.1fr;
+	  grid-template-rows: 175px 250px;
+	  gap: 15px;
+	  padding: 30px;
+	}
+
+	/* Layout positions */
+	.ride {
+	  grid-row: 1 / span 2; /* tall on left */
+	}
+
+	.rental {
+	  grid-column: 2;
+	  grid-row: 1;
+	}
+
+	.tour {
+	  grid-column: 2;
+	  grid-row: 2;
+	}
+
+	.motoverse {
+	  grid-column: 3;
+	  grid-row: 1 / span 2; /* tall on right */
+	}
+
+	/* Common styling */
+	.bike-card {
+	  position: relative;
+	  overflow: hidden;
+	  border-radius: 0px;
+	}
+
+	.bike-card img {
+	  width: 100%;
+	  height: 100%;
+	  object-fit: cover;
+	  transition: transform 0.4s ease;
+	}
+
+	.bike-card:hover img {
+	  transform: scale(1.1);
+	  opacity: 0.9;
+	}
+
+	.bike-card h3 {
+	  position: absolute;
+	  bottom: 0;
+	  left: 0;
+	  width:100%;
+	  height:fit-cont;
+	  background: linear-gradient(0deg,#181818 50.60%, rgba(24,24,24,0)98.92%);
+	  color:white;
+	  padding-bottom: 10px;
+	  padding-left:24px;
+	  padding-top:30px;
+	}
+	  </style>
+   </head>
+   <body>
+     <header>
+	 <nav>
+	 <a href="index.html" id="logo"><img src="Royal-Enfield-Logo.jpg" height="80px" width="150px"></a>
+     <a href="motorcycle.html" id="m">Motorcycles<i class="fa-solid fa-angle-down"></i></i></a>
+     <a href="shop.html" id="m">Shop<i class="fa-solid fa-angle-down"></i></a>
+	 <a href="service.html" id="m" style=" background: linear-gradient(180deg, transparent 20%, rgb(200, 0, 0) 80%);">Service<i class="fa-solid fa-angle-up"></i></a>
+     <a href="rides.html" id="m">Rides<i class="fa-solid fa-angle-down"></i></a>
+     <a href="motoculture.html" id="m">MotoCulture<i class="fa-solid fa-angle-down"></i></a>
+     <a href="explore.html" id="m">Explore<i class="fa-solid fa-angle-down"></i></a>
+     <a href="" id="m"></a>
+	 <div id="div-1">
+	 <a id="loc" href="location.html"><i class="fa-solid fa-location-dot"></i></a>
+     <a id="sign" href="sign-up.html"><i class="fa-solid fa-user-plus"></i></a>
+     <a id="in">IN<i class="fa-solid fa-angle-down"></i></a>
+	 </div>	 
+	 </nav>
+	 </header>
+	 <section class="bike-gallery">
+    <div class="bike-card ride">
+      <img src="book-a-service-new.avif" alt="Rides and Events">
+      <h3>Book a Service</h3>
+    </div>
+
+    <div class="bike-card rental">
+      <img src="service-cost-calculator-new.avif" alt="Rentals" >
+      <h3>Service Cost Calculator</h3>
+    </div>
+
+    <div class="bike-card tour">
+      <img src="service-packages-new-desktop.avif" alt="Tours">
+      <h3>Service Packages</h3>
+    </div>
+
+    <div class="bike-card motoverse">
+      <img src="service-center-new.webp" alt="Motoverse">
+      <h3>Service Center</h3>
+    </div>
+  </section>
+   </body>
+</html>

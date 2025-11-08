@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Enfield India | Roadster, Cruiser & Adventure Bikes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      background-color: #181818;
+      margin-top: 60px;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 60px;
+      background-color: #181818;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      z-index: 1000;
+      border-bottom: 1px solid #333;
+    }
+
+    #m {
+      background: #181818;
+      color: white;
+      text-decoration: none;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 15px;
+    }
+
+    #m:hover {
+      color: #d00000;
+    }
+
+    #sign{
+	  padding:10px;
+	  background:#181818;
+	  color:white;
+      text-decoration:none;
+	  }
+	#loc{
+	   background:#181818;
+		color:white;
+		text-decoration:none;
+		}
+
+    #div-1 {
+      justify-content: space-evenly;
+    }
+
+    /* ===== FIXED SIDEBAR ===== */
+    .sidebar {
+      width: 250px;
+      background-color: #111;
+      display: flex;
+      flex-direction: column;
+      padding-top: 60px;
+      border-right: 2px solid #2a2a2a;
+      position: fixed;
+      left: 0;
+      top: 60px;
+      bottom: 0;
+      z-index: 900;
+    }
+
+    .sidebar a {
+      padding: 18px 25px;
+      text-decoration: none;
+      color: #ccc;
+      border-bottom: 1px solid #222;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    .sidebar a:hover {
+      background-color: #2a2a2a;
+      color: #fff;
+      border-left: 4px solid #c00000;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      flex: 1;
+      margin-left: 250px;
+      padding: 40px;
+      background-color: #000;
+      min-height: 100vh;
+    }
+
+    .content {
+      display: none;
+      text-align: center;
+      scroll-margin-top: 80px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    /* ===== Image Cards ===== */
+    .img-card {
+      position: relative;
+      display: inline-block;
+      margin: 10px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .img-card img {
+      width: 350px;
+      border-radius: 8px;
+      transition: transform 0.4s ease;
+    }
+
+    .img-card:hover img {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .img-card h3 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(0deg, #181818 50.6%, rgba(24,24,24,0) 98.92%);
+      color: white;
+      padding: 20px;
+      text-align: left;
+      font-size: 18px;
+    }
+
+    /* ===== CONFIGURE GRID ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      justify-items: center;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .grid .img-card img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      border: 2px solid #222;
+      border-radius: 8px;
+    }
+
+    /* ===== Show selected section ===== */
+    #accessories:target,
+    #apparel:target,
+    #service:target,
+    #configure:target,
+    #more:target {
+      display: block;
+    }
+
+    /* ===== Default Section (Accessories visible on reload) ===== */
+    body:not(:has(:target)) #accessories {
+      display: block;
+    }
+
+    /* ===== Animation ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Bike Gallery (for More) ===== */
+    .bike-gallery {
+      background-color:black;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 175px 250px;
+      gap: 10px;
+      padding: 20px;
+    }
+
+    .ride { grid-row: 1 / span 2; }
+    .rental { grid-column: 2; grid-row: 1; }
+    .tour { grid-column: 2; grid-row: 2; }
+
+    .bike-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0px;
+    }
+
+    .bike-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+	  border-radius:8px;
+    }
+
+    .bike-card:hover img {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+
+    .bike-card h3 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(0deg, #181818 50.6%, rgba(24,24,24,0) 98.92%);
+      padding: 20px;
+      text-align: left;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    :target {
+      scroll-margin-top: 100vh;
+    }
+    html, body {
+      scroll-padding-top: 0;
+      scroll-snap-type: none;
+      overflow-anchor: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <nav>
+      <a href="index.html" id="logo"><img src="Royal-Enfield-Logo.jpg" height="80px" width="150px"></a>
+      <a href="motorcycle.html" id="m">Motorcycles<i class="fa-solid fa-angle-down"></i></a>
+      <a href="shop.html" id="m" style="background: linear-gradient(180deg, transparent 20%, rgb(200, 0, 0) 80%);">Shop<i class="fa-solid fa-angle-up"></i></a>
+      <a href="service.html" id="m">Service<i class="fa-solid fa-angle-down"></i></a>
+      <a href="rides.html" id="m">Rides<i class="fa-solid fa-angle-down"></i></a>
+      <a href="motoculture.html" id="m">MotoCulture<i class="fa-solid fa-angle-down"></i></a>
+      <a href="explore.html" id="m">Explore<i class="fa-solid fa-angle-down"></i></a>
+      <div id="div-1">
+        <a id="loc" href="location.html"><i class="fa-solid fa-location-dot"></i></a>
+        <a id="sign" href="sign-up.html"><i class="fa-solid fa-user-plus"></i></a>
+        <a id="in">IN<i class="fa-solid fa-angle-down"></i></a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== SIDEBAR ===== -->
+  <div class="sidebar">
+    <a href="#accessories">Accessories<i class="fa-solid fa-angle-right"></i></a>
+    <a href="#apparel">Apparel<i class="fa-solid fa-angle-right"></i></a>
+    <a href="#service">Service Packages<i class="fa-solid fa-angle-right"></i></a>
+    <a href="#configure">Configure<i class="fa-solid fa-angle-right"></i></a>
+    <a href="#more">More<i class="fa-solid fa-angle-right"></i></a>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-content">
+
+    <div id="accessories" class="content">
+      <div class="img-card"><img src="configurator.webp"><h3>Genuine Accessories</h3></div>
+      <div class="img-card"><img src="catalogue-accessories.avif"><h3>Explore Catalogue</h3></div>
+    </div>
+
+    <div id="apparel" class="content">
+      <div class="img-card"><img src="riding-gear.avif"><h3>Riding Gear</h3></div>
+      <div class="img-card"><img src="lifestyle-apparel.avif"><h3>Lifestyle Apparel</h3></div>
+      <div class="img-card"><img src="lifestyle-accessory.avif"><h3>Accessories</h3></div>
+      <div class="img-card"><img src="riding-boots.avif"><h3>Riding Boots</h3></div>
+    </div>
+
+    <div id="service" class="content">
+      <div class="img-card"><img src="exrended-warranty.webp"><h3>Extended Warranty</h3></div>
+      <div class="img-card"><img src="royal-enfield-maestros-new.avif"><h3>Royal Enfield Maestros</h3></div>
+    </div>
+
+    <div id="configure" class="content">
+      <div class="grid">
+        <div class="img-card"><img src="hunter-350-1.webp"><h3>Hunter 350</h3></div>
+        <div class="img-card"><img src="classic-650-1.avif"><h3>Classic 650</h3></div>
+        <div class="img-card"><img src="scram-440-1.avif"><h3>Scram 440</h3></div>
+        <div class="img-card"><img src="continental-gt-650-1.avif"><h3>Continental GT 650</h3></div>
+        <div class="img-card"><img src="interceptor-650-1.avif"><h3>Interceptor 650</h3></div>
+        <div class="img-card"><img src="meteor-350-new=1.avif"><h3>Meteor 350</h3></div>
+        <div class="img-card"><img src="super-meteor-650-1.avif"><h3>Super Meteor 650</h3></div>
+        <div class="img-card"><img src="bullet-350-1.avif"><h3>Bullet 350</h3></div>
+        <div class="img-card"><img src="new-himalayan-1.avif"><h3>Himalayan 450</h3></div>
+        <div class="img-card"><img src="shotgun-650-1.avif"><h3>Shotgun 650</h3></div>
+        <div class="img-card"><img src="guerrilla-450-1.avif"><h3>Guerrilla 450</h3></div>
+        <div class="img-card"><img src="classic-350-1.avif"><h3>Classic 350</h3></div>
+        <div class="img-card"><img src="bear-650-1.avif"><h3>Bear 650</h3></div>
+        <div class="img-card"><img src="goan-classic-350-1.avif"><h3>Goan Classic</h3></div>
+      </div>
+    </div>
+
+    <div id="more" class="content">
+      <section class="bike-gallery">
+        <div class="bike-card ride">
+          <img src="more-rentals.avif">
+          <h3>Book a Service</h3>
+        </div>
+        <div class="bike-card rental">
+          <img src="tours.avif">
+          <h3>Service Cost Calculator</h3>
+        </div>
+        <div class="bike-card tour">
+          <img src="reown.avif">
+          <h3>Service Packages</h3>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+</body>
+</html>
